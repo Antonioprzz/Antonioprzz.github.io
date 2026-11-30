@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antonio Pérez Díaz — Desarrollador de aplicaciones</title>
+<meta name="description" content="Portfolio de Antonio Pérez Díaz, estudiante de Desarrollo de Aplicaciones Multiplataforma. Proyectos en Java, bases de datos, desarrollo web y ERP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef1f4;
+    --surface: #f8f9fb;
+    --ink: #161b26;
+    --muted: #5a6273;
+    --line: #d3d9e1;
+    --accent: #2f4bff;
+    --accent-ink: #ffffff;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "Instrument Sans", system-ui, sans-serif;
+    --wrap: 72rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10141c;
+      --surface: #161b25;
+      --ink: #e8ecf2;
+      --muted: #98a1b2;
+      --line: #2a3140;
+      --accent: #7b8cff;
+      --accent-ink: #10141c;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: var(--wrap); margin-left: auto; margin-right: auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+
+  /* Top bar */
+  .bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 1.5rem; padding-bottom: 1.5rem;
+  }
+  .bar .mark {
+    font: 800 1.125rem/1 var(--display); text-decoration: none; letter-spacing: -0.02em;
+  }
+  .bar nav { display: flex; gap: 1.5rem; }
+  .bar nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+  .bar nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero { padding-top: 6rem; padding-bottom: 5rem; }
+  .hero h1 {
+    font: 800 clamp(3.25rem, 11vw, 9.5rem)/0.88 var(--display);
+    font-variation-settings: "opsz" 96;
+    letter-spacing: -0.045em;
+    margin: 0;
+  }
+  .hero h1 span { display: block; }
+  .hero .intro {
+    display: grid; grid-template-columns: minmax(0, 34rem) auto;
+    justify-content: space-between; align-items: end; gap: 2rem;
+    margin-top: 3rem;
+  }
+  .hero p { font-size: 1.25rem; line-height: 1.5; margin: 0; color: var(--muted); }
+  .hero p strong { color: var(--ink); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.15rem; border-radius: 999px;
+    border: 1px solid var(--line); text-decoration: none; font-weight: 600;
+    background: var(--surface);
+    transition: border-color .15s, background .15s;
+  }
+  .btn:hover { border-color: var(--ink); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn svg { width: 1.05rem; height: 1.05rem; }
+
+  /* Load-in: a single moment for the name */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1 span { animation: rise .9s cubic-bezier(.2,.7,.1,1) both; }
+    .hero h1 span:nth-child(2) { animation-delay: .08s; }
+    .hero h1 span:nth-child(3) { animation-delay: .16s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
+  }
+
+  /* Sections */
+  section { padding-top: 5rem; padding-bottom: 5rem; border-top: 1px solid var(--line); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  h2 {
+    font: 800 clamp(2rem, 4.5vw, 3.25rem)/1 var(--display);
+    letter-spacing: -0.035em; margin: 0;
+  }
+
+  /* Filters */
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .filters button {
+    font: 500 0.95rem/1 var(--body); color: var(--muted);
+    padding: 0.55rem 0.95rem; border-radius: 999px; cursor: pointer;
+    background: transparent; border: 1px solid var(--line);
+  }
+  .filters button:hover { color: var(--ink); border-color: var(--ink); }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .filters .n { opacity: .6; margin-left: .25rem; }
+
+  /* Project index */
+  .projects { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .projects li { border-bottom: 1px solid var(--line); }
+  .projects li[hidden] { display: none; }
+  .projects details summary {
+    list-style: none; cursor: pointer;
+    display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 15rem) 1.5rem;
+    gap: 1.5rem; align-items: baseline;
+    padding: 1.6rem 0;
+  }
+  .projects summary::-webkit-details-marker { display: none; }
+  .projects .year { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .projects .name {
+    font: 600 clamp(1.35rem, 2.6vw, 1.9rem)/1.15 var(--display);
+    letter-spacing: -0.02em;
+    transition: color .15s;
+  }
+  .projects summary:hover .name { color: var(--accent); }
+  .projects .stack { color: var(--muted); font-size: 0.95rem; }
+  .projects .toggle {
+    width: 1.5rem; height: 1.5rem; position: relative; align-self: center;
+  }
+  .projects .toggle::before, .projects .toggle::after {
+    content: ""; position: absolute; left: 50%; top: 50%; background: var(--ink);
+    width: 14px; height: 2px; transform: translate(-50%, -50%); transition: transform .2s;
+  }
+  .projects .toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .projects details[open] .toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .projects .body {
+    display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 15rem) 1.5rem; gap: 1.5rem;
+    padding-bottom: 2rem;
+  }
+  .projects .body > div { grid-column: 2; max-width: 40rem; }
+  .projects .body p { margin: 0 0 1rem; }
+  .projects .body ul { margin: 0 0 1.25rem; padding-left: 1.1rem; color: var(--muted); }
+  .projects .body li { border: 0; margin-bottom: .25rem; }
+  .projects .body a { font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .projects .body .local { color: var(--muted); font-size: .95rem; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; }
+  .about .lead { font: 400 clamp(1.35rem, 2.4vw, 1.75rem)/1.35 var(--display); letter-spacing: -0.015em; margin: 0 0 1.5rem; }
+  .about p { margin: 0 0 1rem; color: var(--muted); max-width: 36rem; }
+  .skills { display: grid; gap: 1.75rem; align-content: start; }
+  .skills h3 { font: 600 1rem/1.3 var(--body); margin: 0 0 .6rem; }
+  .skills .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .skills .tags span {
+    font-size: .92rem; padding: .3rem .7rem; border-radius: 6px;
+    background: var(--surface); border: 1px solid var(--line);
+  }
+  .skills .tags span.learning { border-style: dashed; color: var(--muted); }
+  .legend { color: var(--muted); font-size: .9rem; margin: 0; }
+  .legend i { display: inline-block; width: .9rem; height: .9rem; border: 1px dashed var(--muted); border-radius: 3px; vertical-align: -2px; margin-right: .35rem; }
+
+  /* Contact */
+  .contact h2 { margin-bottom: 1.5rem; }
+  .contact .mail {
+    display: inline-block;
+    font: 800 clamp(1.5rem, 5.5vw, 4rem)/1.05 var(--display);
+    letter-spacing: -0.035em; text-decoration: none; word-break: break-all;
+    border-bottom: 3px solid var(--accent); padding-bottom: .15em;
+  }
+  .contact .mail:hover { color: var(--accent); }
+  .contact p { color: var(--muted); max-width: 34rem; margin: 0 0 2.5rem; font-size: 1.15rem; }
+
+  footer { border-top: 1px solid var(--line); padding-top: 2rem; padding-bottom: 2.5rem; color: var(--muted); font-size: .92rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+  @media (max-width: 760px) {
+    .bar nav { gap: 1rem; font-size: .95rem; }
+    .hero { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .hero .intro { grid-template-columns: 1fr; }
+    section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .projects details summary { grid-template-columns: minmax(0, 1fr) 1.5rem; gap: .35rem 1rem; }
+    .projects .year { grid-column: 1; grid-row: 1; font-size: .9rem; }
+    .projects .name { grid-column: 1; grid-row: 2; }
+    .projects .stack { grid-column: 1; grid-row: 3; }
+    .projects .toggle { grid-column: 2; grid-row: 2; }
+    .projects .body { grid-template-columns: 1fr; }
+    .projects .body > div { grid-column: 1; }
+    .about { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap bar">
+  <a class="mark" href="#top">APD</a>
+  <nav aria-label="Secciones">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1><span>Antonio</span><span>Pérez</span><span>Díaz</span></h1>
+    <div class="intro">
+      <p>Estudio <strong>Desarrollo de Aplicaciones Multiplataforma</strong>. Construyo aplicaciones en Java con bases de datos, diseño modelos de datos y maqueto webs con HTML y CSS.</p>
+      <div class="links">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="https://github.com/Antonioprzz" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/antonio-pérez-díaz-7152a4398/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.32 1.25h.02zm4.91 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section id="proyectos" class="wrap" aria-labelledby="t-proyectos">
+    <div class="head">
+      <h2 id="t-proyectos">Proyectos</h2>
+      <div class="filters" role="group" aria-label="Filtrar proyectos">
+        <button type="button" data-f="todos" aria-pressed="true">Todos<span class="n"></span></button>
+        <button type="button" data-f="java" aria-pressed="false">Java<span class="n"></span></button>
+        <button type="button" data-f="bd" aria-pressed="false">Bases de datos<span class="n"></span></button>
+        <button type="button" data-f="web" aria-pressed="false">Web<span class="n"></span></button>
+        <button type="button" data-f="erp" aria-pressed="false">Sistemas y ERP<span class="n"></span></button>
+      </div>
+    </div>
+
+    <ul class="projects">
+      <li data-cat="java bd">
+        <details>
+          <summary><span class="year">2026</span><span class="name">Sistema de gestión de videoclub</span><span class="stack">Java, SQLite, JDBC, Maven</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="body"><div>
+            <p>Aplicación de consola para llevar un videoclub completo: catálogo de películas, socios, ejemplares físicos y alquileres.</p>
+            <ul>
+              <li>Arquitectura por capas: modelo, DAO y aplicación</li>
+              <li>Base de datos SQLite embebida con acceso mediante JDBC</li>
+              <li>Excepciones propias por entidad y documentación con Javadoc</li>
+            </ul>
+            <a href="https://github.com/Antonioprzz/videoclub" target="_blank" rel="noopener">Ver el código en GitHub</a>
+          </div></div>
+        </details>
+      </li>
+      <li data-cat="java bd">
+        <details>
+          <summary><span class="year">2026</span><span class="name">Infraestructura eléctrica</span><span class="stack">Java, ObjectDB, JPA</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="body"><div>
+            <p>Gestión de la red de una distribuidora eléctrica, desde las subestaciones y líneas de transporte hasta los contratos, contadores y lecturas de consumo.</p>
+            <ul>
+              <li>Altas, bajas, modificaciones y consultas de todas las entidades</li>
+              <li>Persistencia con ObjectDB, una base de datos orientada a objetos</li>
+              <li>Capa DAO por entidad y documentación con Javadoc</li>
+            </ul>
+            <a href="https://github.com/Antonioprzz/infraestructura_electrica" target="_blank" rel="noopener">Ver el código en GitHub</a>
+          </div></div>
+        </details>
+      </li>
+      <li data-cat="erp">
+        <details>
+          <summary><span class="year">2026</span><span class="name">Entorno Odoo 18 con Docker</span><span class="stack">Odoo, Docker Compose, PostgreSQL</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="body"><div>
+            <p>Despliegue de un ERP Odoo 18 en contenedores para trabajar en la asignatura de sistemas de gestión empresarial.</p>
+            <ul>
+              <li>Dos servicios con Docker Compose: Odoo 18 y PostgreSQL 15 en una red propia</li>
+              <li>Volúmenes persistentes para los datos y configuración externa</li>
+              <li>Carpeta de addons preparada para desarrollar módulos propios</li>
+            </ul>
+            <span class="local">Proyecto local, todavía sin publicar</span>
+          </div></div>
+        </details>
+      </li>
+      <li data-cat="java">
+        <details>
+          <summary><span class="year">2026</span><span class="name">Refactorización en Java</span><span class="stack">Java, Maven</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="body"><div>
+            <p>Un conjunto de clases antes y después de refactorizarlas, para comparar cómo cambia el código al aplicar buenas prácticas de diseño.</p>
+            <ul>
+              <li>Jerarquía de empleados con herencia en lugar de condicionales</li>
+              <li>Clases separadas por responsabilidad: cálculo de precios, informes, notificaciones</li>
+            </ul>
+            <a href="https://github.com/Antonioprzz/UD4_AC2" target="_blank" rel="noopener">Ver el código en GitHub</a>
+          </div></div>
+        </details>
+      </li>
+      <li data-cat="bd">
+        <details>
+          <summary><span class="year">2026</span><span class="name">Base de datos de una editorial</span><span class="stack">Modelo E/R, modelo relacional, Data Modeler</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="body"><div>
+            <p>Diseño completo de la base de datos de una editorial: libros, autores, temáticas, clientes, ventas y la red comercial.</p>
+            <ul>
+              <li>Modelo conceptual y paso a modelo lógico con 20 entidades</li>
+              <li>Resolución de relaciones muchos a muchos (autoría, temáticas, líneas de venta)</li>
+              <li>Modelado de la plantilla: comerciales, vendedores, técnicos y directores</li>
+            </ul>
+            <span class="local">Proyecto local, todavía sin publicar</span>
+          </div></div>
+        </details>
+      </li>
+      <li data-cat="bd">
+        <details>
+          <summary><span class="year">2026</span><span class="name">Centro de formación</span><span class="stack">Modelo relacional, Data Modeler</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="body"><div>
+            <p>Modelo relacional para gestionar los cursos de un centro de formación: alumnos, docentes, cursos y matrículas.</p>
+            <ul>
+              <li>Cuatro tablas relacionadas con sus claves primarias y ajenas</li>
+              <li>La matrícula como tabla intermedia entre alumnos y cursos</li>
+            </ul>
+            <span class="local">Proyecto local, todavía sin publicar</span>
+          </div></div>
+        </details>
+      </li>
+      <li data-cat="web">
+        <details>
+          <summary><span class="year">2026</span><span class="name">Frutería Machaco</span><span class="stack">HTML, CSS</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="body"><div>
+            <p>Web para una frutería familiar con la historia de la tienda, horarios, catálogo de productos y un formulario para hacer pedidos.</p>
+            <a href="https://github.com/Antonioprzz/Fruteria" target="_blank" rel="noopener">Ver el código en GitHub</a>
+          </div></div>
+        </details>
+      </li>
+      <li data-cat="web">
+        <details>
+          <summary><span class="year">2026</span><span class="name">Ejercicios de CSS Grid</span><span class="stack">HTML, CSS Grid</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="body"><div>
+            <p>Diez ejercicios de maquetación con CSS Grid, de rejillas sencillas a composiciones completas de página.</p>
+            <a href="https://github.com/Antonioprzz/grid_CSS" target="_blank" rel="noopener">Ver el código en GitHub</a>
+          </div></div>
+        </details>
+      </li>
+      <li data-cat="web">
+        <details>
+          <summary><span class="year">2025</span><span class="name">Web de destinos turísticos</span><span class="stack">HTML, CSS</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="body"><div>
+            <p>Sitio de varias páginas sobre destinos y monumentos, con galería de imágenes y página de contacto.</p>
+            <a href="https://github.com/Antonioprzz/UD2--Practica3" target="_blank" rel="noopener">Ver el código en GitHub</a>
+          </div></div>
+        </details>
+      </li>
+    </ul>
+  </section>
+
+  <section id="sobre-mi" class="wrap" aria-labelledby="t-sobre">
+    <div class="head"><h2 id="t-sobre">Sobre mí</h2></div>
+    <div class="about">
+      <div>
+        <p class="lead">Me gusta que el código esté ordenado: capas claras, nombres que se entienden y documentación al día.</p>
+        <p>Estudio Desarrollo de Aplicaciones Multiplataforma. Donde más cómodo me siento es en el backend con Java y en el diseño de bases de datos, desde el modelo entidad-relación hasta la aplicación que lo usa.</p>
+        <p>Ahora mismo también me estoy formando en sistemas de gestión empresarial con Odoo y en desarrollo de aplicaciones móviles.</p>
+      </div>
+      <div class="skills">
+        <div>
+          <h3>Lenguajes</h3>
+          <div class="tags"><span>Java</span><span>SQL</span><span>HTML</span><span>CSS</span></div>
+        </div>
+        <div>
+          <h3>Bases de datos</h3>
+          <div class="tags"><span>SQLite</span><span>ObjectDB</span><span>PostgreSQL</span><span>Modelo E/R</span><span>Data Modeler</span></div>
+        </div>
+        <div>
+          <h3>Herramientas</h3>
+          <div class="tags"><span>Git y GitHub</span><span>Maven</span><span>IntelliJ IDEA</span><span>Docker</span></div>
+        </div>
+        <div>
+          <h3>Aprendiendo</h3>
+          <div class="tags"><span class="learning">Odoo</span><span class="learning">Desarrollo móvil</span><span class="learning">Angular</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="wrap contact" aria-labelledby="t-contacto">
+    <h2 id="t-contacto">Contacto</h2>
+    <p>Si quieres hablar de un proyecto, unas prácticas o cualquier otra cosa, escríbeme.</p>
+    <a class="mail" href="mailto:antonioperezdiaz007@gmail.com">antonioperezdiaz007@gmail.com</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Antonio Pérez Díaz, 2026</span>
+  <span><a href="https://github.com/Antonioprzz">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/antonio-pérez-díaz-7152a4398/">LinkedIn</a></span>
+</footer>
+
+<script>
+  (function () {
+    var items = Array.prototype.slice.call(document.querySelectorAll('.projects > li'));
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.filters button'));
+    buttons.forEach(function (b) {
+      var f = b.getAttribute('data-f');
+      var n = f === 'todos' ? items.length : items.filter(function (li) { return li.dataset.cat.split(' ').indexOf(f) > -1; }).length;
+      b.querySelector('.n').textContent = n;
+      b.addEventListener('click', function () {
+        buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        items.forEach(function (li) {
+          li.hidden = !(f === 'todos' || li.dataset.cat.split(' ').indexOf(f) > -1);
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
