@@ -154,7 +154,6 @@
   .projects .body ul { margin: 0 0 1.25rem; padding-left: 1.1rem; color: var(--muted); }
   .projects .body li { border: 0; margin-bottom: .25rem; }
   .projects .body a { font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .projects .body .local { color: var(--muted); font-size: .95rem; }
 
   /* About */
   .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; }
@@ -168,8 +167,6 @@
     background: var(--surface); border: 1px solid var(--line);
   }
   .skills .tags span.learning { border-style: dashed; color: var(--muted); }
-  .legend { color: var(--muted); font-size: .9rem; margin: 0; }
-  .legend i { display: inline-block; width: .9rem; height: .9rem; border: 1px dashed var(--muted); border-radius: 3px; vertical-align: -2px; margin-right: .35rem; }
 
   /* Contact */
   .contact h2 { margin-bottom: 1.5rem; }
@@ -281,7 +278,7 @@
               <li>Volúmenes persistentes para los datos y configuración externa</li>
               <li>Carpeta de addons preparada para desarrollar módulos propios</li>
             </ul>
-            <span class="local">Proyecto local, todavía sin publicar</span>
+            <a href="https://github.com/Antonioprzz/odoo-docker" target="_blank" rel="noopener">Ver el código en GitHub</a>
           </div></div>
         </details>
       </li>
@@ -300,28 +297,29 @@
       </li>
       <li data-cat="bd">
         <details>
-          <summary><span class="year">2026</span><span class="name">Base de datos de una editorial</span><span class="stack">Modelo E/R, modelo relacional, Data Modeler</span><span class="toggle" aria-hidden="true"></span></summary>
+          <summary><span class="year">2026</span><span class="name">Base de datos de una editorial</span><span class="stack">SQL, modelo E/R, Data Modeler</span><span class="toggle" aria-hidden="true"></span></summary>
           <div class="body"><div>
             <p>Diseño completo de la base de datos de una editorial: libros, autores, temáticas, clientes, ventas y la red comercial.</p>
             <ul>
               <li>Modelo conceptual y paso a modelo lógico con 20 entidades</li>
+              <li>Script SQL con todas las tablas y diagrama entidad-relación en el repositorio</li>
               <li>Resolución de relaciones muchos a muchos (autoría, temáticas, líneas de venta)</li>
               <li>Modelado de la plantilla: comerciales, vendedores, técnicos y directores</li>
             </ul>
-            <span class="local">Proyecto local, todavía sin publicar</span>
+            <a href="https://github.com/Antonioprzz/gestion-editorial-bd" target="_blank" rel="noopener">Ver el código en GitHub</a>
           </div></div>
         </details>
       </li>
       <li data-cat="bd">
         <details>
-          <summary><span class="year">2026</span><span class="name">Centro de formación</span><span class="stack">Modelo relacional, Data Modeler</span><span class="toggle" aria-hidden="true"></span></summary>
+          <summary><span class="year">2026</span><span class="name">Centro de formación</span><span class="stack">SQL, modelo relacional, Data Modeler</span><span class="toggle" aria-hidden="true"></span></summary>
           <div class="body"><div>
             <p>Modelo relacional para gestionar los cursos de un centro de formación: alumnos, docentes, cursos y matrículas.</p>
             <ul>
               <li>Cuatro tablas relacionadas con sus claves primarias y ajenas</li>
               <li>La matrícula como tabla intermedia entre alumnos y cursos</li>
             </ul>
-            <span class="local">Proyecto local, todavía sin publicar</span>
+            <a href="https://github.com/Antonioprzz/centro-formacion-bd" target="_blank" rel="noopener">Ver el código en GitHub</a>
           </div></div>
         </details>
       </li>
